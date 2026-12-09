@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRACE//BEAT</title><link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar"><div class="brand"><span class="brand-mark">✳</span><span>TRACE<span class="accent">//</span>BEAT</span></div><div class="top-meta"><span class="live-dot"></span> AUDIO REACTIVE <span class="top-divider">/</span> BUILD 0.1</div></header>
+  <main>
+    <section id="menuScreen" class="screen menu-screen">
+      <div class="menu-art" id="menuArt"></div><div class="menu-shade"></div>
+      <div class="menu-content"><div class="eyebrow">A RHYTHM GAME ABOUT THE SHAPE OF SOUND</div><h1>DRAW<br><span>THE BEAT.</span></h1><p class="intro">Trace the signal. Follow the rhythm.<br>Every stroke becomes part of the music.</p>
+      <div class="menu-actions"><button id="startBtn" class="primary-btn">ENTER THE STAGE <b>↗</b></button><button id="howBtn" class="ghost-btn">HOW TO PLAY</button></div>
+      <div class="menu-foot"><span>01 / 04 TRACKS LOADED</span><span>MOUSE · HEADPHONES RECOMMENDED</span></div></div>
+      <div class="menu-side-note">FOLLOW THE LINE<br>FIND THE RHYTHM</div>
+    </section>
+    <section id="selectScreen" class="screen select-screen hidden">
+      <div class="section-head"><div><div class="eyebrow">CHOOSE YOUR FREQUENCY</div><h2>SONG SELECT<span>.</span></h2></div><button class="text-btn" data-screen="menu">← BACK</button></div>
+      <div class="song-layout"><div id="songList" class="song-list"></div><aside class="song-detail"><div class="detail-art" id="detailArt"></div><div class="eyebrow">SELECTED TRACK</div><h3 id="detailTitle">Rolling Ball</h3><p id="detailArtist">cookiecorp</p><div class="detail-stats"><div><small>BPM</small><strong id="detailBpm">120</strong></div><div><small>LENGTH</small><strong id="detailLength">--:--</strong></div><div><small>LEVEL</small><strong id="detailLevel">NORMAL</strong></div></div><div class="calibration"><label for="bpmInput">BPM CALIBRATION <span>adjust if beatmap feels off</span></label><input id="bpmInput" type="number" min="50" max="300" value="120"><label for="offsetInput">AUDIO OFFSET (MS)</label><input id="offsetInput" type="number" min="-500" max="500" step="5" value="0"></div><button id="previewBtn" class="ghost-btn full-btn">▶ PREVIEW TRACK</button><button id="playBtn" class="primary-btn full-btn">PLAY THIS SONG <b>↗</b></button></aside></div>
+    </section>
+    <section id="gameScreen" class="screen game-screen hidden">
+      <div class="game-top"><button id="pauseBtn" class="pause-btn">Ⅱ</button><div class="track-info"><strong id="gameSong">ROLLING BALL</strong><small id="gameDifficulty">NORMAL · DRAW MODE</small></div><div class="game-stats"><div><small>SCORE</small><strong id="score">000000</strong></div><div><small>ACCURACY</small><strong id="accuracy">100.00%</strong></div><div><small>COMBO</small><strong id="combo">0</strong></div></div></div>
+      <div class="playfield-wrap"><canvas id="gameCanvas" width="1100" height="620"></canvas><div class="playfield-vignette"></div><div id="judgement" class="judgement"></div><div class="draw-hint" id="drawHint">WAIT FOR THE SIGNAL</div><div class="beat-pulse" id="beatPulse"></div></div>
+      <div class="game-bottom"><div class="progress-track"><div id="progressFill"></div></div><div class="bottom-meta"><span id="songClock">00:00 / 00:00</span><span>HOLD + TRACE THE OUTLINE</span><span id="missCount">MISS 0</span></div></div>
+    </section>
+    <section id="resultScreen" class="screen result-screen hidden"><div class="result-inner"><div class="eyebrow">SIGNAL COMPLETE</div><h2>SESSION<br><span>RESULTS.</span></h2><div class="grade" id="grade">A</div><div class="result-score" id="finalScore">000000</div><div class="result-grid"><div><small>ACCURACY</small><strong id="finalAccuracy">0.00%</strong></div><div><small>MAX COMBO</small><strong id="maxCombo">0</strong></div><div><small>PERFECT</small><strong id="perfectCount">0</strong></div><div><small>GREAT</small><strong id="greatCount">0</strong></div><div><small>GOOD</small><strong id="goodCount">0</strong></div><div><small>MISS</small><strong id="finalMiss">0</strong></div></div><div class="result-actions"><button id="retryBtn" class="primary-btn">RETRY ↻</button><button class="ghost-btn" data-screen="select">SONG SELECT</button></div></div></section>
+  </main>
+  <div id="pauseOverlay" class="overlay hidden"><div class="pause-card"><div class="eyebrow">SIGNAL PAUSED</div><h2>TAKE A<br>BREATHER.</h2><button id="resumeBtn" class="primary-btn full-btn">RESUME</button><button id="restartBtn" class="ghost-btn full-btn">RESTART</button><button id="quitBtn" class="ghost-btn full-btn">EXIT TO SONG SELECT</button></div></div>
+  <div id="helpOverlay" class="overlay hidden"><div class="help-card"><button id="closeHelp" class="close-btn">×</button><div class="eyebrow">QUICK FIELD GUIDE</div><h2>DRAW IN<br>TIME.</h2><ul><li><b>01</b> Watch the outer ring shrink towards the shape.</li><li><b>02</b> When it reaches the outline, hold your mouse button.</li><li><b>03</b> Trace the full path in the indicated direction.</li><li><b>04</b> Stay close to the line and finish near the beat.</li></ul><p>Perfect timing + precise tracing = bigger score and longer combo.</p></div></div>
+  <footer class="footer"><span>TRACE//BEAT</span><span>FOLLOW THE SIGNAL · DRAW THE SOUND</span><span>LOCAL BUILD</span></footer>
+</div>
+<script src="js/game.js"></script>
+</body></html>
